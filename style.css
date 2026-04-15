@@ -1,0 +1,58 @@
+/* Сірий фон для всього документу */
+body {
+    background-color: #565454;
+    font-family: Arial, sans-serif;
+    text-align: center; /* Вирівнюємо блоки по центру сторінки */
+    padding-top: 60px;
+}
+
+/* Налаштування світлих блоків */
+.card {
+    display: inline-block; 
+    width: 220px; 
+    padding: 20px; 
+    border: 1px solid #bfbfbf; 
+    background-color: #e5d28c; 
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15); 
+    
+    /* ДОДАЙТЕ ЦЕЙ РЯДОК ДЛЯ ЗАОКРУГЛЕННЯ КУТІВ: */
+    border-radius: 12px; 
+    
+    margin: 0 15px; 
+    text-align: left; 
+    vertical-align: top;
+}
+
+/* Налаштування заголовка (Ефект видавленого тексту) */
+.card h2 {
+    color: #999; /* Сіруватий колір тексту для кращого ефекту тіні */
+    text-align: center;
+    margin-top: 0;
+    
+    /* 1 тінь: зсув вгору (-1px) біла, 2 тінь: зсув вниз (1px) темно-сіра */
+    text-shadow: 0px -1px 0px #ffffff, 0px 2px 2px #555555;
+}
+
+/* Створення "наклейки-скотчу" за допомогою псевдоелемента */
+.card::before {
+    content: ""; /* Обов'язкова властивість для псевдоелемента */
+    display: block; /* Робимо його блочним */
+    width: 80px; /* Ширина наклейки */
+    height: 25px; /* Висота наклейки */
+    background-color: rgba(255, 140, 0, 0.5); /* Напівпрозорий оранжевий колір */
+    
+    /* Округлення лише у верхній частині (лівий-верх, правий-верх, правий-низ, лівий-низ) */
+    border-radius: 10px 10px 0 0; 
+    
+    /* Переміщення вгору та праворуч */
+    margin-top: -32px; /* Від'ємний margin тягне елемент за межі блоку вгору */
+    margin-left: 70px; /* Рухає елемент праворуч (центрує його) */
+    margin-bottom: 10px; /* Відступ вниз до заголовка */
+}
+
+/* Звичайний текст в абзаці */
+.card p {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.6;
+}
